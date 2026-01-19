@@ -1,5 +1,6 @@
 package kr.co.kyobobook.aidemo2.genai.etl;
 
+import kr.co.kyobobook.aidemo2.service.SparseMigrationService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,6 +22,8 @@ class EtlTest {
     @Autowired
     private DkyobobookEtlService dkyobobookEtlService;
 
+    @Autowired
+    private SparseMigrationService sparseMigrationService;
     @Test
     void storePdf() throws Exception {
         ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
@@ -39,6 +42,12 @@ class EtlTest {
     @Rollback(false)
     void storeDb() throws Exception {
         this.dkyobobookEtlService.ingestDocuments();
+    }
+
+    @Test
+    @Rollback(false)
+    void updateSparse() throws Exception {
+        this.sparseMigrationService.migrateAll();
     }
 
 }

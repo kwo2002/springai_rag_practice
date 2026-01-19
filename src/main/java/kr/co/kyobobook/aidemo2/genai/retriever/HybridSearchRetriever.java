@@ -31,7 +31,7 @@ public class HybridSearchRetriever implements DocumentRetriever {
             SearchRequest.builder()
                 .query(q)
                 .topK(50) // 유사한 문서 상위 5개 추출 [8]
-                .similarityThreshold(0.5) // 유사도 임계값 설정 [9]
+                .similarityThreshold(0.3) // 유사도 임계값 설정 [9]
                 .build()
         );
 
